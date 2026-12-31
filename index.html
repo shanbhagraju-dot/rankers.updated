@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RANKERS | Rise Beyond Limits</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #08090d;
+    --surface: #11131b;
+    --purple: #9270ff;
+    --blue: #578cff;
+    --white: #f5f4fa;
+    --muted: #9394a5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.cursor-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle,rgba(117,85,255,.10),transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    z-index: -1;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 19px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8,9,13,.75);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: Outfit;
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 21px;
+}
+
+.brand img {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.navlinks {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+    font-size: 13px;
+    color: #b7b7c4;
+}
+
+.navlinks a:hover { color: white; }
+
+.nav-btn, .primary-btn {
+    padding: 13px 23px;
+    border-radius: 9px;
+    background: linear-gradient(110deg,#9471ff,#597dff);
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .3s;
+    display: inline-block;
+}
+
+.nav-btn:hover, .primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px #7555ff55;
+}
+
+.hero {
+    min-height: 100vh;
+    padding: 170px 9% 90px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    right: -180px;
+    top: 80px;
+    background: radial-gradient(circle,rgba(100,76,255,.19),transparent 65%);
+    animation: pulse 6s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(.8); opacity: .5; }
+    to { transform: scale(1.2); opacity: 1; }
+}
+
+.hero-content {
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: #ae98ff;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: Outfit;
+    font-size: clamp(55px,8vw,105px);
+    font-weight: 800;
+    line-height: .98;
+    letter-spacing: -5px;
+    margin-bottom: 30px;
+}
+
+.gradient-text {
+    background: linear-gradient(100deg,#a58aff,#699bff,#d2a8ff);
+    -webkit-background-clip: text;
+    color: transparent;
+    background-size: 200%;
+    animation: gradient 5s linear infinite;
+}
+
+@keyframes gradient {
+    to { background-position: 200%; }
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.9;
+    max-width: 580px;
+    margin-bottom: 35px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.secondary-btn {
+    border: 1px solid #343541;
+    padding: 13px 23px;
+    border-radius: 9px;
+    color: #ddd;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.secondary-btn:hover {
+    border-color: var(--purple);
+    background: #9270ff12;
+}
+
+.hero-tag {
+    margin-top: 65px;
+    font-size: 11px;
+    color: #747585;
+    letter-spacing: 2px;
+}
+
+section { padding: 110px 9%; }
+
+.section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #a38aff;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.section-heading {
+    font-family: Outfit;
+    font-size: clamp(35px,5vw,60px);
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 570px;
+}
+
+.features { background: #0c0d13; }
+
+.feature-grid {
+    margin-top: 55px;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: linear-gradient(145deg,#151722,#0e1018);
+    border: 1px solid #252635;
+    border-radius: 18px;
+    padding: 34px 27px;
+    min-height: 250px;
+    transition: .4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: #8265ff12;
+    filter: blur(45px);
+    right: -60px;
+    bottom: -60px;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: #9270ff88;
+    box-shadow: 0 20px 60px #0008;
+}
+
+.feature-icon {
+    font-size: 29px;
+    margin-bottom: 28px;
+}
+
+.feature-card h3 {
+    font-family: Outfit;
+    font-size: 22px;
+    margin-bottom: 13px;
+}
+
+.feature-card p {
+    color: #9293a3;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.exams { text-align: center; }
+
+.exam-grid {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.exam {
+    padding: 42px 20px;
+    background: #12141d;
+    border: 1px solid #272837;
+    border-radius: 16px;
+    transition: .4s;
+}
+
+.exam:hover {
+    transform: scale(1.04);
+    border-color: #9270ff;
+}
+
+.exam h3 {
+    font-family: Outfit;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.exam p {
+    color: #9293a3;
+    font-size: 13px;
+}
+
+.educator { background: #0c0d13; }
+
+.educator-wrap {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 85px;
+    align-items: center;
+}
+
+.photo-frame {
+    position: relative;
+    padding: 12px;
+    border-radius: 25px;
+    background: linear-gradient(135deg,#9270ff,#343d83,#151722);
+    max-width: 410px;
+    margin: auto;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    border-radius: 17px;
+    display: block;
+    background: #171925;
+}
+
+.photo-caption {
+    position: absolute;
+    bottom: 27px;
+    left: 28px;
+    right: 28px;
+    padding: 18px;
+    border-radius: 12px;
+    background: rgba(10,10,18,.85);
+    backdrop-filter: blur(15px);
+}
+
+.photo-caption strong {
+    font-family: Outfit;
+    font-size: 17px;
+}
+
+.photo-caption small {
+    display: block;
+    color: #a8a8b7;
+    margin-top: 5px;
+}
+
+.educator-text p {
+    color: #999aaa;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.educator-text h2 {
+    font-family: Outfit;
+    font-size: clamp(40px,5vw,58px);
+    letter-spacing: -2px;
+}
+
+.educator-text .highlight { color: #a38aff; }
+
+.coming {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.coming-box {
+    border: 1px solid #37304e;
+    background: linear-gradient(130deg,#171426,#101522);
+    padding: 75px 25px;
+    border-radius: 25px;
+    margin-top: 45px;
+    position: relative;
+    overflow: hidden;
+}
+
+.coming-box::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: #795bff22;
+    filter: blur(70px);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+}
+
+.coming-box h2 {
+    font-family: Outfit;
+    font-size: clamp(35px,5vw,60px);
+    position: relative;
+}
+
+.coming-box p {
+    color: #a1a1b2;
+    margin-top: 18px;
+    position: relative;
+    line-height: 1.8;
+}
+
+footer {
+    padding: 45px 9%;
+    border-top: 1px solid #22232d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+footer p {
+    color: #777887;
+    font-size: 12px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:850px) {
+    .navlinks { display: none; }
+    .feature-grid, .exam-grid { grid-template-columns: 1fr; }
+    .educator-wrap { grid-template-columns: 1fr; gap: 45px; }
+    .hero { padding-left: 7%; padding-right: 7%; }
+    section { padding: 80px 7%; }
+    .hero h1 { letter-spacing: -3px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<div class="cursor-glow" id="glow"></div>
+
+<nav>
+    <a href="#home" class="brand">
+        <img src="logo.jpg" alt="Rankers logo">
+        RANKERS
+    </a>
+
+    <div class="navlinks">
+        <a href="#features">Platform</a>
+        <a href="#exams">Examinations</a>
+        <a href="#educator">Our Educator</a>
+        <a href="#future">What's Next</a>
+    </div>
+
+    <a href="#features" class="nav-btn">Explore RANKERS ↗</a>
+</nav>
+
+<header class="hero" id="home">
+    <div class="hero-content reveal">
+
+        <div class="eyebrow">
+            THE FUTURE OF LEARNING STARTS HERE
+        </div>
+
+        <h1>
+            Your ambition.<br>
+            Your journey.<br>
+            <span class="gradient-text">Your RANKERS.</span>
+        </h1>
+
+        <p>
+            Preparation is more than just studying.
+            It's about understanding your progress,
+            challenging yourself and becoming better
+            with every test you take.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#features" class="primary-btn">
+                Discover the platform ↗
+            </a>
+
+            <a href="#educator" class="secondary-btn">
+                Meet Anoop Patil
+            </a>
+
+            <a href="https://play.google.com/store/apps/details?id=com.examtech.org.mentora"
+               class="primary-btn" target="_blank" rel="noopener noreferrer">
+                Install the App!!
+            </a>
+
+            <a href="https://wa.me/919686422584"
+               class="secondary-btn" target="_blank" rel="noopener noreferrer">
+                WhatsApp Direct DM
+            </a>
+        </div>
+
+        <div class="hero-tag">
+            BUILT FOR AMBITION. DESIGNED FOR PROGRESS.
+        </div>
+
+    </div>
+</header>
+
+<section class="features" id="features">
+
+    <div class="reveal">
+        <div class="section-label">THE RANKERS EXPERIENCE</div>
+
+        <h2 class="section-heading">
+            More than preparation.<br>
+            A smarter way to progress.
+        </h2>
+
+        <p class="section-description">
+            A learning platform designed to help students
+            stay organised, test their knowledge and
+            understand their academic journey.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">◈</div>
+            <h3>Track Your Progress</h3>
+            <p>
+                Follow your learning journey and keep
+                track of your academic progress
+                in one organised place.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">✦</div>
+            <h3>Take Tests</h3>
+            <p>
+                Challenge your understanding by
+                participating in tests and completing
+                assessments on the platform.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">⌘</div>
+            <h3>Built to Evolve</h3>
+            <p>
+                RANKERS is an evolving platform.
+                More features and learning experiences
+                are planned for the future.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="exams" id="exams">
+
+    <div class="reveal">
+        <div class="section-label">YOUR GOALS. YOUR FUTURE.</div>
+
+        <h2 class="section-heading">
+            One platform.<br>Multiple ambitions.
+        </h2>
+
+        <p class="section-description" style="margin:auto">
+            Supporting students preparing for some
+            of India's most competitive examinations.
+        </p>
+    </div>
+
+    <div class="exam-grid">
+
+        <div class="exam reveal">
+            <h3>JEE</h3>
+            <p>Joint Entrance Examination</p>
+        </div>
+
+        <div class="exam reveal">
+            <h3>KCET</h3>
+            <p>Karnataka Common Entrance Test</p>
+        </div>
+
+        <div class="exam reveal">
+            <h3>NEET</h3>
+            <p>National Eligibility cum Entrance Test</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="educator" id="educator">
+
+    <div class="educator-wrap">
+
+        <div class="photo-frame reveal">
+            <img src="AnupSir.jpg" alt="Anoop Patil">
+
+            <div class="photo-caption">
+                <strong>Anoop Patil</strong>
+                <small>PUC Mathematics Educator</small>
+            </div>
+        </div>
+
+        <div class="educator-text reveal">
+
+            <div class="section-label">
+                THE PERSON BEHIND RANKERS
+            </div>
+
+            <h2>
+                Teaching minds.<br>
+                <span class="highlight">Building futures.</span>
+            </h2>
+
+            <p>
+                I am Anoop Patil, a PUC-certified Mathematics
+                educator, helping students prepare for
+                competitive examinations including JEE,
+                KCET and NEET.
+            </p>
+
+            <p>
+                But I wanted to build something beyond
+                traditional teaching.
+            </p>
+
+            <p>
+                That's where RANKERS began.
+
+                An independent initiative driven by the
+                vision of creating a platform where
+                students can track their progress,
+                participate in tests and take greater
+                ownership of their preparation.
+            </p>
+
+            <p>
+                This is just the beginning.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="coming" id="future">
+
+    <div class="reveal">
+
+        <div class="section-label">
+            THE JOURNEY HAS JUST BEGUN
+        </div>
+
+        <h2 class="section-heading">
+            We're just getting<br>
+            <span class="gradient-text">started.</span>
+        </h2>
+
+        <p class="section-description" style="margin:auto">
+            RANKERS is constantly evolving.
+            New ideas, better experiences and
+            exciting upgrades are on the horizon.
+        </p>
+
+    </div>
+
+    <div class="coming-box reveal">
+        <h2>THE NEXT CHAPTER.</h2>
+        <p>
+            More possibilities. More progress.<br>
+            A bigger vision for student learning.
+        </p>
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="brand">
+        <img src="logo.jpg" alt="RANKERS">
+        RANKERS
+    </div>
+
+    <p>Built with ambition. Made for progress.</p>
+
+    <p>© 2026 RANKERS. All rights reserved.</p>
+
+</footer>
+
+<script>
+
+// Scroll reveal animations
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add('active');
+        }
+    });
+}, {threshold: 0.12});
+
+document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+});
+
+// Mouse-following ambient glow
+
+const glow = document.getElementById('glow');
+
+window.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+});
+
+// Animated particle background
+
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+
+function resize() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    particles = [];
+
+    for(let i = 0; i < 65; i++) {
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 2 + .5,
+            speed: Math.random() * .35 + .1,
+            alpha: Math.random() * .4 + .1
+        });
+    }
+}
+
+function animate() {
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p => {
+
+        p.y -= p.speed;
+
+        if(p.y < 0) {
+            p.y = canvas.height;
+            p.x = Math.random() * canvas.width;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+
+        ctx.fillStyle = `rgba(155,135,255,${p.alpha})`;
+        ctx.fill();
+
+    });
+
+    requestAnimationFrame(animate);
+}
+
+resize();
+animate();
+
+window.addEventListener('resize', resize);
+
+</script>
+
+</body>
+</html>
